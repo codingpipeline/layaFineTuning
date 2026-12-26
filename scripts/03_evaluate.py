@@ -21,7 +21,9 @@ def load_test():
 def run_laya(path, rows, questions):
     import laya
 
-    agent = laya.load(path)
+    # pin the Hub download; a local folder is loaded as it is
+    revision = "55cf4c4ebb4ebe31b2550e8bdf3bd21b99753851" if path == "convaiinnovations/laya" else None
+    agent = laya.load(path, revision=revision)
     agent.predict_batch([rows[0]["text"]], questions)  # warmup
     preds, confs, probs, lat = [], [], [], []
     for r in rows:

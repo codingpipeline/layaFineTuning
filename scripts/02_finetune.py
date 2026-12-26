@@ -35,6 +35,7 @@ from laya.agent import _fix_tokenizer_config
 from laya.common import QTYPES, build_model, build_sequence, proper_reward, render_options
 
 MODEL_ID = "convaiinnovations/laya"
+MODEL_REVISION = "55cf4c4ebb4ebe31b2550e8bdf3bd21b99753851"  # the version the published results used
 DATASET_ID = "data/train.jsonl"
 DEFAULT_MODEL_DIR = "./models/laya_base"
 DEFAULT_ITEMS = "./models/train_items.pt"
@@ -58,7 +59,7 @@ def prepare_model(model_dir):
     model_dir = Path(model_dir)
     if not (model_dir / "model.safetensors").exists():
         print(f"Downloading {MODEL_ID} to {model_dir} ...")
-        snapshot_download(MODEL_ID, local_dir=str(model_dir))
+        snapshot_download(MODEL_ID, revision=MODEL_REVISION, local_dir=str(model_dir))
     _fix_tokenizer_config(str(model_dir))
     return str(model_dir)
 
@@ -259,7 +260,7 @@ def train(args, model_dir, items_path, device):
         model.head_checkpointing = True
     model.to(device).train()
 
-    all_items = torch.load(items_path, map_location="cpu", weights_only=False)
+    all_items = torch.load(items_path, map_location="cpu", weights_only=True)
     order = list(range(len(all_items)))
     random.Random(20260922).shuffle(order)
     n_calib = min(args.calib_max, len(all_items) // 10)

@@ -64,7 +64,7 @@ Full numbers: [`results/round2/results.json`](results/round2/results.json). Per-
 
 ## Reproduce
 
-Python >= 3.10. The base weights and trained weights are **not** in this repo (large); they are downloaded or trained.
+Python >= 3.11. The base weights and trained weights are **not** in this repo (large); they are downloaded or trained.
 
 ```bash
 pip install -r requirements.txt
